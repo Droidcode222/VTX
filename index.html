@@ -2,25 +2,890 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>VTX - Virtual Task Exchange</title>
-  <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#14532d">
+
+    <title>VTX - Virtual Task Exchange</title>
+
+    <meta name="description" content="Virtual Task Exchange - Complete daily tasks, earn rewards and grow with VTX.">
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script src="script.js" defer></script>
 </head>
+
 <body>
 
-  <header>
-    <h1>VTX</h1>
-    <p>VIRTUAL TASK EXCHANGE</p>
-  </header>
+<div class="app-container">
 
-  <main>
-    <h2>Welcome to VTX</h2>
-    <p>Your gateway to daily tasks and opportunities.</p>
-    <button>Get Started</button>
-  </main>
+    <!-- =========================
+         TOP HEADER
+    ========================== -->
 
-  <script src="script.js"></script>
+    <header class="top-header">
+        <div class="brand">
+            <div class="brand-logo">VTX</div>
+
+            <div class="brand-text">
+                <h2>VTX</h2>
+                <span>Virtual Task Exchange</span>
+            </div>
+        </div>
+
+        <button class="notification-btn" onclick="showNotifications()" aria-label="Notifications">
+            <span>♧</span>
+            <i class="notification-dot"></i>
+        </button>
+    </header>
+
+
+    <!-- =========================
+         HOME PAGE
+    ========================== -->
+
+    <main>
+
+        <section class="page active" id="homePage">
+
+            <!-- Welcome -->
+            <div class="welcome-section">
+                <div>
+                    <p class="small-greeting">WELCOME TO VTX</p>
+                    <h1>Hello, <span id="memberName">Member</span> 👋</h1>
+                    <p class="welcome-subtitle">Your journey starts here.</p>
+                </div>
+
+                <div class="member-avatar">M</div>
+            </div>
+
+
+            <!-- Three-image carousel -->
+            <div class="hero-carousel" id="homeCarousel">
+
+                <div class="carousel-track">
+
+                    <div class="carousel-slide slide-one active">
+                        <div class="slide-content">
+                            <span class="slide-label">WELCOME TO VTX</span>
+                            <h2>Virtual Task Exchange</h2>
+                            <p>Complete tasks. Earn rewards. Grow together.</p>
+                            <button onclick="navigateTo('taskPage')" class="slide-button">
+                                Explore Tasks
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="carousel-slide slide-two">
+                        <div class="slide-content">
+                            <span class="slide-label">GROW WITH VTX</span>
+                            <h2>Unlock Your VIP Level</h2>
+                            <p>Explore available VIP packages and benefits.</p>
+                            <button onclick="navigateTo('packagePage')" class="slide-button">
+                                View Packages
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="carousel-slide slide-three">
+                        <div class="slide-content">
+                            <span class="slide-label">INVITE & EARN</span>
+                            <h2>Grow Your Network</h2>
+                            <p>Invite friends and earn referral rewards.</p>
+                            <button onclick="navigateTo('invitePage')" class="slide-button">
+                                Invite Friends
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="carousel-dots">
+                    <button class="carousel-dot active" aria-label="Slide 1"></button>
+                    <button class="carousel-dot" aria-label="Slide 2"></button>
+                    <button class="carousel-dot" aria-label="Slide 3"></button>
+                </div>
+
+            </div>
+
+
+            <!-- Available balance -->
+            <section class="balance-card">
+                <div class="balance-top">
+                    <div>
+                        <p>Available Balance</p>
+                        <h2 id="homeBalance">UGX 0</h2>
+                    </div>
+
+                    <div class="wallet-icon">▣</div>
+                </div>
+
+                <div class="balance-actions">
+                    <button onclick="showRecharge()" class="balance-button recharge-button">
+                        ＋ Recharge
+                    </button>
+
+                    <button onclick="showWithdraw()" class="balance-button withdraw-button">
+                        ↗ Withdraw
+                    </button>
+                </div>
+            </section>
+
+
+            <!-- Shortcuts -->
+            <section class="section-block">
+                <div class="section-heading">
+                    <h2>Quick Access</h2>
+                    <span>Explore VTX</span>
+                </div>
+
+                <div class="shortcut-grid">
+
+                    <button class="shortcut-item" onclick="navigateTo('packagePage')">
+                        <div class="shortcut-icon purple-bg">♛</div>
+                        <span>VIP Packages</span>
+                    </button>
+
+                    <button class="shortcut-item" onclick="navigateTo('taskPage')">
+                        <div class="shortcut-icon green-bg">✓</div>
+                        <span>Daily Tasks</span>
+                    </button>
+
+                    <button class="shortcut-item" onclick="navigateTo('invitePage')">
+                        <div class="shortcut-icon orange-bg">♧</div>
+                        <span>Invite Friends</span>
+                    </button>
+
+                    <button class="shortcut-item" onclick="navigateTo('profilePage')">
+                        <div class="shortcut-icon blue-bg">♙</div>
+                        <span>My Profile</span>
+                    </button>
+
+                    <button class="shortcut-item" onclick="showRecharge()">
+                        <div class="shortcut-icon orange-bg">＋</div>
+                        <span>Recharge</span>
+                    </button>
+
+                    <button class="shortcut-item" onclick="showWithdraw()">
+                        <div class="shortcut-icon green-bg">↗</div>
+                        <span>Withdraw</span>
+                    </button>
+
+                    <button class="shortcut-item" onclick="showTransactions()">
+                        <div class="shortcut-icon blue-bg">▤</div>
+                        <span>Transactions</span>
+                    </button>
+
+                    <button class="shortcut-item" onclick="showSupport()">
+                        <div class="shortcut-icon purple-bg">✉</div>
+                        <span>Support</span>
+                    </button>
+
+                </div>
+            </section>
+
+
+            <!-- Activity ticker -->
+            <section class="activity-section">
+                <div class="activity-heading">
+                    <h3>VTX Activity</h3>
+                    <span class="live-indicator">● LIVE</span>
+                </div>
+
+                <div class="activity-ticker">
+                    <div id="activityTicker">
+                        Welcome to Virtual Task Exchange!
+                    </div>
+                </div>
+            </section>
+
+
+            <!-- Home information -->
+            <section class="home-info-card">
+                <div>
+                    <span class="info-label">YOUR VTX JOURNEY</span>
+                    <h3>Work towards your goals.</h3>
+                    <p>Complete your daily tasks and track your progress.</p>
+                </div>
+                <button onclick="navigateTo('taskPage')">View Tasks →</button>
+            </section>
+
+        </section>
+
+
+        <!-- =========================
+             PACKAGE PAGE
+        ========================== -->
+
+        <section class="page" id="packagePage">
+
+            <div class="page-heading">
+                <span class="eyebrow">VTX MEMBERSHIP</span>
+                <h1>VIP Packages</h1>
+                <p>Choose your membership level.</p>
+            </div>
+
+
+            <!-- Current VIP -->
+            <div class="current-vip-card">
+                <div>
+                    <span>YOUR CURRENT MEMBERSHIP</span>
+                    <h2 id="currentVip">No Active VIP</h2>
+                </div>
+
+                <div class="vip-crown">♛</div>
+            </div>
+
+
+            <!-- Package information -->
+            <div class="package-notice">
+                <span class="notice-icon">ⓘ</span>
+
+                <div>
+                    <h3>Important Information</h3>
+                    <p>Only one VIP package can be active at a time.</p>
+                    <button onclick="showVipInformation()">Read package rules →</button>
+                </div>
+            </div>
+
+
+            <!-- VIP package list -->
+            <div class="section-heading package-section-heading">
+                <h2>Available Packages</h2>
+                <span>VIP 1 – VIP 12</span>
+            </div>
+
+            <div class="vip-grid" id="vipPackages">
+
+                <!-- VIP 1 -->
+                <article class="vip-card">
+                    <div class="vip-card-top">
+                        <span class="vip-number">VIP 1</span>
+                        <span class="vip-status">Available</span>
+                    </div>
+                    <h3>UGX 40,400</h3>
+                    <div class="vip-detail">
+                        <span>Daily Return</span>
+                        <strong>UGX 3,555.20</strong>
+                    </div>
+                    <button onclick="upgradeVip(1)" class="vip-button">Upgrade VIP</button>
+                </article>
+
+                <!-- VIP 2 -->
+                <article class="vip-card">
+                    <div class="vip-card-top">
+                        <span class="vip-number">VIP 2</span>
+                        <span class="vip-status">Available</span>
+                    </div>
+                    <h3>UGX 78,000</h3>
+                    <div class="vip-detail">
+                        <span>Daily Return</span>
+                        <strong>UGX 6,864</strong>
+                    </div>
+                    <button onclick="upgradeVip(2)" class="vip-button">Upgrade VIP</button>
+                </article>
+
+                <!-- VIP 3 -->
+                <article class="vip-card">
+                    <div class="vip-card-top">
+                        <span class="vip-number">VIP 3</span>
+                        <span class="vip-status">Available</span>
+                    </div>
+                    <h3>UGX 125,000</h3>
+                    <div class="vip-detail">
+                        <span>Daily Return</span>
+                        <strong>UGX 11,000</strong>
+                    </div>
+                    <button onclick="upgradeVip(3)" class="vip-button">Upgrade VIP</button>
+                </article>
+
+                <!-- VIP 4 -->
+                <article class="vip-card featured-vip">
+                    <div class="vip-card-top">
+                        <span class="vip-number">VIP 4</span>
+                        <span class="vip-status">Available</span>
+                    </div>
+                    <h3>UGX 250,000</h3>
+                    <div class="vip-detail">
+                        <span>Daily Return</span>
+                        <strong>UGX 22,000</strong>
+                    </div>
+                    <button onclick="upgradeVip(4)" class="vip-button">Upgrade VIP</button>
+                </article>
+
+                <!-- VIP 5 -->
+                <article class="vip-card">
+                    <div class="vip-card-top">
+                        <span class="vip-number">VIP 5</span>
+                        <span class="vip-status">Available</span>
+                    </div>
+                    <h3>UGX 360,000</h3>
+                    <div class="vip-detail">
+                        <span>Daily Return</span>
+                        <strong>UGX 31,680</strong>
+                    </div>
+                    <button onclick="upgradeVip(5)" class="vip-button">Upgrade VIP</button>
+                </article>
+
+                <!-- VIP 6 -->
+                <article class="vip-card">
+                    <div class="vip-card-top">
+                        <span class="vip-number">VIP 6</span>
+                        <span class="vip-status">Available</span>
+                    </div>
+                    <h3>UGX 540,000</h3>
+                    <div class="vip-detail">
+                        <span>Daily Return</span>
+                        <strong>UGX 47,520</strong>
+                    </div>
+                    <button onclick="upgradeVip(6)" class="vip-button">Upgrade VIP</button>
+                </article>
+
+                <!-- VIP 7 -->
+                <article class="vip-card">
+                    <div class="vip-card-top">
+                        <span class="vip-number">VIP 7</span>
+                        <span class="vip-status">Available</span>
+                    </div>
+                    <h3>UGX 720,000</h3>
+                    <div class="vip-detail">
+                        <span>Daily Return</span>
+                        <strong>UGX 63,360</strong>
+                    </div>
+                    <button onclick="upgradeVip(7)" class="vip-button">Upgrade VIP</button>
+                </article>
+
+                <!-- VIP 8 -->
+                <article class="vip-card">
+                    <div class="vip-card-top">
+                        <span class="vip-number">VIP 8</span>
+                        <span class="vip-status">Available</span>
+                    </div>
+                    <h3>UGX 1,080,000</h3>
+                    <div class="vip-detail">
+                        <span>Daily Return</span>
+                        <strong>UGX 95,040</strong>
+                    </div>
+                    <button onclick="upgradeVip(8)" class="vip-button">Upgrade VIP</button>
+                </article>
+
+                <!-- VIP 9 -->
+                <article class="vip-card">
+                    <div class="vip-card-top">
+                        <span class="vip-number">VIP 9</span>
+                        <span class="vip-status">Available</span>
+                    </div>
+                    <h3>UGX 1,450,000</h3>
+                    <div class="vip-detail">
+                        <span>Daily Return</span>
+                        <strong>UGX 127,600</strong>
+                    </div>
+                    <button onclick="upgradeVip(9)" class="vip-button">Upgrade VIP</button>
+                </article>
+
+                <!-- VIP 10 -->
+                <article class="vip-card">
+                    <div class="vip-card-top">
+                        <span class="vip-number">VIP 10</span>
+                        <span class="vip-status">Available</span>
+                    </div>
+                    <h3>UGX 2,090,000</h3>
+                    <div class="vip-detail">
+                        <span>Daily Return</span>
+                        <strong>UGX 183,920</strong>
+                    </div>
+                    <button onclick="upgradeVip(10)" class="vip-button">Upgrade VIP</button>
+                </article>
+
+                <!-- VIP 11 -->
+                <article class="vip-card coming-soon">
+                    <div class="vip-card-top">
+                        <span class="vip-number">VIP 11</span>
+                        <span class="vip-status">Coming Soon</span>
+                    </div>
+                    <h3>UGX 3,500,000</h3>
+                    <div class="vip-detail">
+                        <span>Daily Return</span>
+                        <strong>UGX 308,000</strong>
+                    </div>
+                    <button class="vip-button" disabled>Coming Soon</button>
+                </article>
+
+                <!-- VIP 12 -->
+                <article class="vip-card coming-soon">
+                    <div class="vip-card-top">
+                        <span class="vip-number">VIP 12</span>
+                        <span class="vip-status">Coming Soon</span>
+                    </div>
+                    <h3>UGX 5,600,000</h3>
+                    <div class="vip-detail">
+                        <span>Daily Return</span>
+                        <strong>UGX 492,800</strong>
+                    </div>
+                    <button class="vip-button" disabled>Coming Soon</button>
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             TASK PAGE
+        ========================== -->
+
+        <section class="page" id="taskPage">
+
+            <div class="page-heading">
+                <span class="eyebrow">DAILY ACTIVITIES</span>
+                <h1>My Tasks</h1>
+                <p>Complete your assigned tasks for today.</p>
+            </div>
+
+
+            <!-- Task progress -->
+            <div class="task-progress-card">
+                <div class="progress-header">
+                    <div>
+                        <span>DAILY PROGRESS</span>
+                        <h2 id="taskProgressText">0 / 0 Tasks</h2>
+                    </div>
+
+                    <div class="progress-circle" id="taskProgressCircle">
+                        <span id="taskProgressPercent">0%</span>
+                    </div>
+                </div>
+
+                <div class="progress-bar">
+                    <div class="progress-fill" id="taskProgressFill"></div>
+                </div>
+
+                <div class="task-progress-footer">
+                    <span>Today's Completed Tasks</span>
+                    <strong id="taskEarned">UGX 0</strong>
+                </div>
+            </div>
+
+
+            <!-- Task notice -->
+            <div class="task-notice">
+                <span>ⓘ</span>
+                <p>Complete your daily tasks before the end of the day. Unfinished tasks expire at midnight Uganda time.</p>
+            </div>
+
+
+            <!-- Task list -->
+            <div class="section-heading">
+                <h2>Today's Tasks</h2>
+                <span id="taskDateLabel">Daily Tasks</span>
+            </div>
+
+            <div class="task-list" id="taskList">
+
+                <!-- Task 1 -->
+                <article class="task-card" data-task-id="1">
+                    <div class="task-icon task-icon-green">✓</div>
+                    <div class="task-content">
+                        <span class="task-number">TASK 01</span>
+                        <h3>Daily Engagement</h3>
+                        <p>Complete your daily platform engagement activity.</p>
+                        <strong>UGX 440</strong>
+                    </div>
+                    <button class="do-task-button" onclick="completeTask(1)">Do Task</button>
+                </article>
+
+                <!-- Task 2 -->
+                <article class="task-card" data-task-id="2">
+                    <div class="task-icon task-icon-orange">★</div>
+                    <div class="task-content">
+                        <span class="task-number">TASK 02</span>
+                        <h3>Daily Participation</h3>
+                        <p>Participate in today's VTX activity.</p>
+                        <strong>UGX 440</strong>
+                    </div>
+                    <button class="do-task-button" onclick="completeTask(2)">Do Task</button>
+                </article>
+
+                <!-- Task 3 -->
+                <article class="task-card" data-task-id="3">
+                    <div class="task-icon task-icon-blue">◈</div>
+                    <div class="task-content">
+                        <span class="task-number">TASK 03</span>
+                        <h3>Platform Activity</h3>
+                        <p>Complete the assigned platform activity.</p>
+                        <strong>UGX 440</strong>
+                    </div>
+                    <button class="do-task-button" onclick="completeTask(3)">Do Task</button>
+                </article>
+
+                <!-- Task 4 -->
+                <article class="task-card" data-task-id="4">
+                    <div class="task-icon task-icon-purple">◆</div>
+                    <div class="task-content">
+                        <span class="task-number">TASK 04</span>
+                        <h3>Member Activity</h3>
+                        <p>Complete your assigned member activity.</p>
+                        <strong>UGX 440</strong>
+                    </div>
+                    <button class="do-task-button" onclick="completeTask(4)">Do Task</button>
+                </article>
+
+                <!-- Task 5 -->
+                <article class="task-card" data-task-id="5">
+                    <div class="task-icon task-icon-green">✦</div>
+                    <div class="task-content">
+                        <span class="task-number">TASK 05</span>
+                        <h3>Daily Challenge</h3>
+                        <p>Finish the final activity assigned for today.</p>
+                        <strong>UGX 440</strong>
+                    </div>
+                    <button class="do-task-button" onclick="completeTask(5)">Do Task</button>
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             INVITE PAGE
+        ========================== -->
+
+        <section class="page" id="invitePage">
+
+            <div class="page-heading">
+                <span class="eyebrow">GROW WITH VTX</span>
+                <h1>Invite Friends</h1>
+                <p>Share VTX and earn referral rewards.</p>
+            </div>
+
+
+            <!-- Invite banner -->
+            <div class="invite-banner">
+                <div class="invite-banner-icon">♧</div>
+                <h2>Grow Your Network</h2>
+                <p>Invite friends to join Virtual Task Exchange and earn rewards when they purchase or upgrade their VIP membership.</p>
+            </div>
+
+
+            <!-- Referral totals -->
+            <div class="referral-stats">
+
+                <div class="referral-stat-card">
+                    <span>Total Referrals</span>
+                    <h2 id="totalReferrals">0</h2>
+                    <small>People invited</small>
+                </div>
+
+                <div class="referral-stat-card reward-stat">
+                    <span>Total Rewards</span>
+                    <h2 id="totalReferralRewards">UGX 0</h2>
+                    <small>Rewards credited</small>
+                </div>
+
+            </div>
+
+
+            <!-- Reward chart -->
+            <section class="reward-chart-section">
+
+                <div class="section-heading">
+                    <h2>VIP Reward Chart</h2>
+                    <span>UGX</span>
+                </div>
+
+                <p class="chart-description">
+                    Your first-purchase reward and the additional reward earned when a referral upgrades.
+                </p>
+
+                <div class="reward-table-wrapper">
+                    <table class="reward-table">
+                        <thead>
+                            <tr>
+                                <th>VIP</th>
+                                <th>Package Price</th>
+                                <th>First Reward</th>
+                                <th>Upgrade Reward</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <tr><td>VIP 1</td><td>40,400</td><td>5,600</td><td>—</td></tr>
+                            <tr><td>VIP 2</td><td>78,000</td><td>10,800</td><td>5,200</td></tr>
+                            <tr><td>VIP 3</td><td>125,000</td><td>17,300</td><td>6,500</td></tr>
+                            <tr><td>VIP 4</td><td>250,000</td><td>34,600</td><td>17,300</td></tr>
+                            <tr><td>VIP 5</td><td>360,000</td><td>49,800</td><td>15,200</td></tr>
+                            <tr><td>VIP 6</td><td>540,000</td><td>74,800</td><td>25,000</td></tr>
+                            <tr><td>VIP 7</td><td>720,000</td><td>99,700</td><td>24,900</td></tr>
+                            <tr><td>VIP 8</td><td>1,080,000</td><td>149,500</td><td>49,800</td></tr>
+                            <tr><td>VIP 9</td><td>1,450,000</td><td>200,800</td><td>51,300</td></tr>
+                            <tr><td>VIP 10</td><td>2,090,000</td><td>289,400</td><td>88,600</td></tr>
+                            <tr><td>VIP 11</td><td>3,500,000</td><td>484,600</td><td>195,200</td></tr>
+                            <tr><td>VIP 12</td><td>5,600,000</td><td>775,400</td><td>290,800</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <button class="download-chart-button" onclick="downloadRewardChart()">
+                    ↓ Save Reward Chart
+                </button>
+
+            </section>
+
+
+            <!-- Referral information -->
+            <div class="referral-info-card">
+                <h3>Important Referral Information</h3>
+
+                <ul>
+                    <li>Earn a fixed UGX reward when an invited member purchases a VIP package.</li>
+                    <li>Earn only the additional difference when your referral upgrades.</li>
+                    <li>Rewards are credited automatically after a successful purchase or upgrade.</li>
+                    <li>The same VIP reward cannot be earned twice for the same member.</li>
+                </ul>
+
+                <div class="referral-example">
+                    <strong>Example: VIP 2 → VIP 3</strong>
+                    <p>Previous reward: UGX 10,800</p>
+                    <p>New total reward: UGX 17,300</p>
+                    <strong>Additional reward: UGX 6,500</strong>
+                </div>
+            </div>
+
+
+            <!-- Recent activity -->
+            <section class="section-block">
+                <div class="section-heading">
+                    <h2>Recent Referral Activity</h2>
+                </div>
+
+                <div class="referral-activity-list" id="referralActivity">
+                    <div class="empty-state">
+                        <span>♧</span>
+                        <p>Your referral activity will appear here.</p>
+                    </div>
+                </div>
+            </section>
+
+
+            <!-- Referral link -->
+            <section class="referral-link-card">
+                <span class="eyebrow">YOUR INVITATION LINK</span>
+                <h3>Invite friends to VTX</h3>
+
+                <div class="referral-link-box">
+                    <input type="text" id="referralLink" value="" readonly placeholder="Your referral link will appear here">
+                    <button onclick="copyReferralLink()">Copy</button>
+                </div>
+
+                <button class="share-referral-button" onclick="shareReferralLink()">
+                    Share Invitation
+                </button>
+            </section>
+
+        </section>
+
+
+        <!-- =========================
+             PROFILE PAGE
+        ========================== -->
+
+        <section class="page" id="profilePage">
+
+            <div class="page-heading">
+                <span class="eyebrow">YOUR ACCOUNT</span>
+                <h1>My Profile</h1>
+                <p>Manage your VTX account.</p>
+            </div>
+
+
+            <!-- Profile card -->
+            <div class="profile-card">
+
+                <div class="profile-main">
+                    <div class="profile-avatar" id="profileAvatar">M</div>
+
+                    <div class="profile-details">
+                        <h2 id="profileName">VTX Member</h2>
+                        <p id="profilePhone">+256 XXX XXX XXX</p>
+                        <span class="profile-vip-badge" id="profileVip">No Active VIP</span>
+                    </div>
+                </div>
+
+                <div class="profile-member-id">
+                    <span>Member ID</span>
+                    <strong id="memberId">VTX000000</strong>
+                </div>
+
+            </div>
+
+
+            <!-- Profile balance -->
+            <div class="profile-balance-card">
+                <span>AVAILABLE BALANCE</span>
+                <h2 id="profileBalance">UGX 0</h2>
+
+                <div class="profile-balance-actions">
+                    <button onclick="showRecharge()">＋ Recharge</button>
+                    <button onclick="showWithdraw()">↗ Withdraw</button>
+                </div>
+            </div>
+
+
+            <!-- Earnings -->
+            <section class="section-block">
+
+                <div class="section-heading">
+                    <h2>Earnings Overview</h2>
+                </div>
+
+                <div class="earnings-grid">
+
+                    <div class="earning-card">
+                        <span>Today's Earnings</span>
+                        <strong id="todayEarnings">UGX 0</strong>
+                    </div>
+
+                    <div class="earning-card">
+                        <span>This Week's Earnings</span>
+                        <strong id="weeklyEarnings">UGX 0</strong>
+                    </div>
+
+                    <div class="earning-card">
+                        <span>This Month's Earnings</span>
+                        <strong id="monthlyEarnings">UGX 0</strong>
+                    </div>
+
+                    <div class="earning-card">
+                        <span>Referral Commission</span>
+                        <strong id="referralCommission">UGX 0</strong>
+                    </div>
+
+                    <div class="earning-card full-width">
+                        <span>Total Withdrawn</span>
+                        <strong id="totalWithdrawn">UGX 0</strong>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- Task progress -->
+            <div class="profile-task-card">
+                <div>
+                    <span>TODAY'S TASK PROGRESS</span>
+                    <h3 id="profileTaskProgress">0 / 0 Completed</h3>
+                </div>
+                <button onclick="navigateTo('taskPage')">View Tasks →</button>
+            </div>
+
+
+            <!-- Account menu -->
+            <section class="profile-menu-section">
+
+                <div class="section-heading">
+                    <h2>Account Settings</h2>
+                </div>
+
+                <button class="profile-menu-item" onclick="showTransactions()">
+                    <span class="menu-icon blue-bg">▤</span>
+                    <span>Transaction History</span>
+                    <b>›</b>
+                </button>
+
+                <button class="profile-menu-item" onclick="showSettings()">
+                    <span class="menu-icon purple-bg">⚙</span>
+                    <span>Settings</span>
+                    <b>›</b>
+                </button>
+
+                <button class="profile-menu-item" onclick="showSupport()">
+                    <span class="menu-icon green-bg">✉</span>
+                    <span>Support</span>
+                    <b>›</b>
+                </button>
+
+                <button class="profile-menu-item" onclick="showNotifications()">
+                    <span class="menu-icon orange-bg">♧</span>
+                    <span>Notifications</span>
+                    <b>›</b>
+                </button>
+
+                <button class="profile-menu-item logout-item" onclick="logoutMember()">
+                    <span class="menu-icon red-bg">↪</span>
+                    <span>Logout</span>
+                    <b>›</b>
+                </button>
+
+            </section>
+
+        </section>
+
+    </main>
+
+
+    <!-- =========================
+         BOTTOM NAVIGATION
+    ========================== -->
+
+    <nav class="bottom-navigation">
+
+        <button class="nav-item active" onclick="navigateTo('homePage')" data-page="homePage">
+            <span class="nav-icon">⌂</span>
+            <span>Home</span>
+        </button>
+
+        <button class="nav-item" onclick="navigateTo('packagePage')" data-page="packagePage">
+            <span class="nav-icon">♛</span>
+            <span>Package</span>
+        </button>
+
+        <button class="nav-item" onclick="navigateTo('taskPage')" data-page="taskPage">
+            <span class="nav-icon">✓</span>
+            <span>Task</span>
+        </button>
+
+        <button class="nav-item" onclick="navigateTo('invitePage')" data-page="invitePage">
+            <span class="nav-icon">♧</span>
+            <span>Invite</span>
+        </button>
+
+        <button class="nav-item" onclick="navigateTo('profilePage')" data-page="profilePage">
+            <span class="nav-icon">♙</span>
+            <span>Profile</span>
+        </button>
+
+    </nav>
+
+
+    <!-- =========================
+         GENERAL MODAL
+    ========================== -->
+
+    <div class="modal-overlay" id="generalModal">
+        <div class="modal-card">
+
+            <button class="modal-close" onclick="closeModal()">×</button>
+
+            <div id="modalContent"></div>
+
+        </div>
+    </div>
+
+
+    <!-- =========================
+         TOAST MESSAGE
+    ========================== -->
+
+    <div class="toast-message" id="toastMessage"></div>
+
+
+</div>
+
 </body>
 </html>
 
